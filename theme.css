@@ -3732,20 +3732,23 @@ body.opus-smart-chrome:not(.is-mobile) .mod-root .workspace-tab-header-container
 /* ---- Table cells wrap ----------------------------------------- *
    Cells inherited Obsidian's no-wrap, so one long value (a command
    line, a path, a hash) stretched the row off the pane. Cells wrap
-   now, and unbroken tokens are allowed to break mid-string, which is
-   the only way a 300-character cmdline fits a column at all.
+   now, and long tokens break mid-string so a 300-character cmdline
+   fits a column at all. break-word, NOT anywhere: `anywhere` lets the
+   auto table layout treat a column's minimum width as near zero, which
+   starves narrow columns and wraps a 20-character timestamp across
+   four lines. break-word keeps each column's natural minimum.
    Headers stay on one line so the column labels don't stack.        */
 body { --table-white-space: normal; }
 .markdown-rendered td,
 .markdown-source-view.mod-cm6 .cm-table-widget td {
   white-space: normal;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 /* inline code inside a cell has to be breakable too, or the chip
    itself becomes the thing that won't fit */
 .markdown-rendered :is(td, th) :not(pre) > code,
 .markdown-source-view.mod-cm6 .cm-table-widget :is(td, th) :not(pre) > code {
   white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
